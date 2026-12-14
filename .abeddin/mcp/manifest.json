@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "sdk_version": "0.26.2",
+  "path": "/mcp",
+  "auth": {
+    "type": "oauth",
+    "issuer": "https://xdgtqmslyjntknhceulx.supabase.co/auth/v1",
+    "accepted_audiences": [
+      "authenticated"
+    ]
+  },
+  "mcp": {
+    "server": {
+      "name": "aiu-student-hub",
+      "version": "0.1.0",
+      "title": "AIU Student Hub"
+    },
+    "tools": [
+      {
+        "name": "list_courses",
+        "title": "List courses",
+        "description": "List student-published courses on AIU Connect, newest first. Optional text search and category filter.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "search": {
+              "description": "Match against course title.",
+              "type": "string",
+              "minLength": 1
+            },
+            "category": {
+              "description": "Filter by course category.",
+              "type": "string",
+              "minLength": 1
+            },
+            "limit": {
+              "default": 20,
+              "description": "Maximum number of courses to return.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          }
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_events",
+        "title": "List events",
+        "description": "List campus events on AIU Connect, soonest first. Optionally include events that already happened.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "category": {
+              "description": "Filter by event category.",
+              "type": "string",
+              "minLength": 1
+            },
+            "includePast": {
+              "default": false,
+              "description": "Include events whose date has already passed.",
+              "type": "boolean"
+            },
+            "limit": {
+              "default": 20,
+              "description": "Maximum number of events to return.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          }
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_products",
+        "title": "List marketplace listings",
+        "description": "List items for sale in the AIU Connect student marketplace, newest first.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "search": {
+              "description": "Match against listing title.",
+              "type": "string",
+              "minLength": 1
+            },
+            "category": {
+              "description": "Filter by listing category.",
+              "type": "string",
+              "minLength": 1
+            },
+            "maxPrice": {
+              "description": "Only return listings at or below this price.",
+              "type": "number",
+              "minimum": 0
+            },
+            "limit": {
+              "default": 20,
+              "description": "Maximum number of listings to return.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          }
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_my_profile",
+        "title": "Get my profile",
+        "description": "Get the signed-in student's own AIU Connect profile, plus counts of their courses, events and listings.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "create_event",
+        "title": "Create an event",
+        "description": "Publish a new campus event on AIU Connect owned by the signed-in student.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Event title."
+            },
+            "category": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Event category, e.g. Workshop, Sports, Cultural."
+            },
+            "date": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "description": "Event date as YYYY-MM-DD."
+            },
+            "time": {
+              "description": "Start time, e.g. 18:00.",
+              "type": "string",
+              "minLength": 1
+            },
+            "location": {
+              "description": "Where the event takes place.",
+              "type": "string",
+              "minLength": 1
+            },
+            "description": {
+              "description": "Details about the event.",
+              "type": "string",
+              "minLength": 1
+            },
+            "contact": {
+              "description": "WhatsApp number or contact detail for the organiser.",
+              "type": "string",
+              "minLength": 1
+            },
+            "maxAttendees": {
+              "description": "Attendance cap.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "title",
+            "category",
+            "date"
+          ]
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_my_notifications",
+        "title": "List my notifications",
+        "description": "List the signed-in student's AIU Connect notifications (orders, enrollments), newest first.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "unreadOnly": {
+              "default": false,
+              "description": "Only return unread notifications.",
+              "type": "boolean"
+            },
+            "limit": {
+              "default": 20,
+              "description": "Maximum number of notifications to return.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          }
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}
