@@ -1,6 +1,5 @@
 # AIU Student Hub
 
-Here's an enhanced, professional prompt for Lovable:
 
 Build a professional student community platform called AIU Connect — the official digital hub for Albukhary International University (AIU) students in Malaysia. This should be a full-stack web application built with React, TanStack Router, and Supabase.
 
@@ -194,9 +193,8 @@ Floating action button on mobile for quick post
 
 Bottom sheet modals on mobile instead of dialogs
 
-Paste this into Lovable and it will build a complete, professional platform that also works as a mobile app! 😊
+Paste this into Lovable and it will build a complete, professional platform that also works as a mobile app!
 
-This project was built with [Lovable](https://lovable.dev).
 
 **Live app**: https://aiu-connect-general.lovable.app
 
